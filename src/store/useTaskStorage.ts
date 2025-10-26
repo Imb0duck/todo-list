@@ -2,9 +2,11 @@ import { create, type StateCreator } from "zustand";
 import type { Task } from "../types/task";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
+import { Filter } from "../const";
 
 interface IInitialState {
     tasks: Task[];
+    filter: Filter;
 }
 
 interface IActions {
@@ -12,18 +14,20 @@ interface IActions {
     updateTask: ( id: string, text: string ) => void;
     toggleTask: ( id: string ) => void;
     removeTask: ( id: string ) => void;
+    changeFilter: ( newFilter: Filter ) => void;
 }
 
 interface ITaskList extends IInitialState, IActions {}
 
 const initialState: IInitialState = {
-    tasks: []
+    tasks: [],
+    filter: Filter.All
 }
 
 const taskStore: StateCreator<ITaskList, [["zustand/immer", never], ["zustand/persist", unknown]]> = ((set) => ({
     ...initialState,
     addTask: () => {
-        const newTask: Task = { id: `task-${Date.now()}`, text: '', status: false};
+        const newTask: Task = { id: `task-${Date.now()}`, text: 'Новая задача', status: false};
         set((state) => { state.tasks.unshift(newTask); });
     },
     updateTask: ( id: string, text: string ) => {
@@ -49,6 +53,9 @@ const taskStore: StateCreator<ITaskList, [["zustand/immer", never], ["zustand/pe
                 state.tasks.splice(index, 1);
             }
         });
+    },
+    changeFilter: (newFilter: Filter) =>{
+        set({filter: newFilter})
     }
 }));
 
@@ -63,7 +70,9 @@ const useTaskStore = create<ITaskList>()(
 );
 
 export const useTasks = () => useTaskStore((state) => state.tasks);
+export const useFilter = () => useTaskStore((state) => state.filter);
 export const addTask = () => useTaskStore.getState().addTask();
 export const updateTask = ( id: string, text: string ) => useTaskStore.getState().updateTask(id, text);
 export const toggleTask = ( id: string ) => useTaskStore.getState().toggleTask(id);
 export const removeTask = ( id: string ) => useTaskStore.getState().removeTask(id);
+export const changeFilter = (newFilter: Filter) => useTaskStore.getState().changeFilter(newFilter);
