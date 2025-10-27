@@ -25,7 +25,7 @@ function TaskList(): JSX.Element {
   return (
     <div className="task-list">
       <h2 className="task-list__title">Список задач</h2>
-      <span className="task-list__active-task-count">Активных задач: {activeCount}</span>
+      <span className="task-list__active-task-count">Осталось {activeCount} задач</span>
       <div className="task-list__options">
         <button className="task-list__button active-button" onClick={addTask}><Plus size={20}/></button>
 
