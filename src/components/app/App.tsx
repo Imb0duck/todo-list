@@ -1,5 +1,6 @@
 import type { JSX } from "react";
-import TaskList from "../list/task-list";
+import TaskList from "../task-list/task-list";
+import "./App.css";
 
 function App(): JSX.Element {
   return (

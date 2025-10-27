@@ -1,0 +1,74 @@
+.task-list {
+    display: flex;
+    flex-direction: column;
+    width: 33vw;
+    height: 66vh;
+    min-width: 400px;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: transparent;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.task-list__title {
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.task-list__active-task-count {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.task-list__options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.task-list__filter {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background-color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.task-list__filter:focus {
+    border-color: #007bff;
+}
+
+.task-list__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.task-list__list::-webkit-scrollbar {
+    width: 0;
+    background-color: transparent;
+}
+
+.task-list__list {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.task-list__no-tasks {
+    width: 100%;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    padding: 20px 0;
+    margin: 0;
+}
